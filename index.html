@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок фізики 7 клас — Закон збереження імпульсу</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a8a;
+      --primary-light: #e0e7ff;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --border: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      /* Заборона виділення тексту для антисписування */
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      padding-bottom: 60px;
+    }
+
+    /* Дозволяємо виділення тільки у полях введення */
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+    }
+
+    /* Верхня закріплена панель */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid transparent;
+    }
+
+    .badge.timer {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge.score {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .badge.warn {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Прогрес-бар */
+    .progress-wrap {
+      max-width: 1020px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    /* Основний контейнер */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Картки */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--primary);
+      margin-top: 0;
+      line-height: 1.3;
+    }
+
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; }
+    h3 { font-size: 1.1rem; margin-bottom: 8px; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    /* Навігація по етапах */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-pill.done {
+      background: var(--success-light);
+      color: var(--success);
+      border-color: #6ee7b7;
+    }
+
+    /* Секції */
+    .stage {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #172554;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-hint {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Форми */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    /* Інфо-блоки та формули */
+    .formula-box {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border-left: 5px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 14px 0;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .theory-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* Відео блок */
+    .video-box {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .video-box a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 999px;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+
+    .video-box a:hover {
+      transform: scale(1.04);
+    }
+
+    /* Canvas симулятор */
+    .sim-wrapper {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    canvas#simCanvas {
+      width: 100%;
+      height: 220px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .radio-pill-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .radio-pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .radio-pill.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Запитання / опції */
+    .q-block {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .opt-label:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .opt-label.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-label.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-light); color: #065f46; }
+    .feedback.err { background: var(--danger-light); color: #991b1b; }
+
+    /* Сортування Drag & Drop / Tap-to-place */
+    .pool-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 70px;
+      padding: 12px;
+      background: #f1f5f9;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sort-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .drop-zone {
+      min-height: 150px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px dashed var(--accent);
+      background: #f0f9ff;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .drop-zone.closed {
+      border-color: var(--success);
+      background: #ecfdf5;
+    }
+
+    .drop-zone.open {
+      border-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .drop-zone.drag-over {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .drag-item {
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: grab;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+      margin-bottom: 8px;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+
+    .drag-item.selected {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .drag-item.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .drag-item.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    /* Встановлення відповідності */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Задачі */
+    .task-card {
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .task-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .task-input-row input {
+      max-width: 180px;
+    }
+
+    /* Звіт */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    .report-table th, .report-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .report-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      width: 45%;
+    }
+
+    .grade-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 24px rgba(30, 58, 138, 0.25);
+    }
+
+    .grade-circle span.num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .grade-circle span.lbl {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    /* Модальні вікна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-box.danger {
+      border-top: 6px solid var(--danger);
+    }
+
+    .modal-box.warning {
+      border-top: 6px solid var(--warning);
+    }
+
+    /* Стилі для друку */
+    @media print {
+      .topbar, .step-nav, .nav-actions, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .stage {
+        display: none !important;
+      }
+      #stage-7 {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхня закріплена панель -->
+  <header class="topbar" id="topbar" style="display: none;">
+    <div class="topbar-inner">
+      <div class="brand">⚛️ Фізика 7 клас • Збереження імпульсу</div>
+      <div class="hud-group">
+        <span class="badge timer" id="timerBadge">⏱ 45:00</span>
+        <button class="icon-btn" id="pauseTimerBtn" onclick="toggleTimer()" title="Пауза / Старт таймера">⏸ Пауза</button>
+        <span class="badge score" id="scoreBadge">⭐ Бали: 0 / 24</span>
+        <span class="badge warn" id="cheatBadge">🛡 Перемикань: 0</span>
+        <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Увімкнути/вимкнути звук">🔊 Звук</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Етап 1. Вхід (Реєстрація учня) -->
+    <section class="stage active" id="stage-1">
+      <div class="card" style="text-align: center; max-width: 660px; margin: 40px auto;">
+        <div style="font-size: 2.8rem; margin-bottom: 10px;">🚀</div>
+        <h1>Інтерактивний онлайн-урок з фізики</h1>
+        <p class="subtitle">
+          <strong>7 клас НУШ</strong> (програма В. Г. Бар'яхтара, С. О. Довгого)<br />
+          Тема: <strong>«Закон збереження імпульсу. Поняття про замкнену систему тіл»</strong>
+        </p>
+
+        <div class="form-grid" style="text-align: left;">
+          <div>
+            <label for="studentLastName">Прізвище учня</label>
+            <input type="text" id="studentLastName" placeholder="Наприклад: Шевченко" />
+          </div>
+          <div>
+            <label for="studentFirstName">Ім'я учня</label>
+            <input type="text" id="studentFirstName" placeholder="Наприклад: Тарас" />
+          </div>
+          <div>
+            <label for="studentClass">Клас</label>
+            <select id="studentClass">
+              <option value="7-А">7-А</option>
+              <option value="7-Б">7-Б</option>
+              <option value="7-В">7-В</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background: var(--warning-light); border: 1px solid #fcd34d; border-radius: 12px; padding: 12px; font-size: 0.88rem; color: #92400e; text-align: left; margin-bottom: 20px;">
+          <strong>⚠️ Правила уроку (антисписування):</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px;">
+            <li>Час на виконання уроку — <strong>45 хвилин</strong>.</li>
+            <li>Копіювання тексту та контекстне меню заблоковані.</li>
+            <li>Не перемикайте вкладки браузера! Після <strong>3-го перемикання</strong> автоматично знімається <strong>1 бал</strong> із фінальної 12-бальної оцінки.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;" onclick="startLesson()">
+          🚀 Розпочати урок (45 хв)
+        </button>
+      </div>
+    </section>
+
+    <!-- Навігація по етапах (видна після входу) -->
+    <nav class="step-nav no-print" id="stepNav" style="display: none;">
+      <button class="step-pill" data-step="2" onclick="goToStage(2)">1. Розминка</button>
+      <button class="step-pill" data-step="3" onclick="goToStage(3)">2. Теорія + Симулятор</button>
+      <button class="step-pill" data-step="4" onclick="goToStage(4)">3. Вправи</button>
+      <button class="step-pill" data-step="5" onclick="goToStage(5)">4. Задачі</button>
+      <button class="step-pill" data-step="6" onclick="goToStage(6)">5. Тест</button>
+      <button class="step-pill" data-step="7" onclick="goToStage(7)">6. Звіт</button>
+    </nav>
+
+    <!-- Етап 2. Актуалізація опорних знань (~5 хв) -->
+    <section class="stage" id="stage-2">
+      <div class="card">
+        <h2>🔥 Етап 1. Актуалізація опорних знань (~5 хв)</h2>
+        <p class="subtitle">Пригадайте основні поняття про імпульс тіла. За кожну правильну відповідь — <strong>1 бал</strong>.</p>
+
+        <div id="warmupContainer"></div>
+
+        <button class="btn btn-primary" id="checkWarmupBtn" onclick="checkWarmup()">Перевірити розминку</button>
+        <div class="feedback" id="warmupFeedback"></div>
+
+        <div class="nav-actions">
+          <span></span>
+          <button class="btn btn-accent" onclick="goToStage(3)">Далі: Теорія і симулятор →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Етап 3. Пояснення нового матеріалу + Відео + Симулятор (~10 хв) -->
+    <section class="stage" id="stage-3">
+      <div class="card">
+        <h2>📘 Етап 2. Новий матеріал (~10 хв)</h2>
+
+        <div class="theory-grid">
+          <div class="theory-card">
+            <h3>🔒 Замкнена (ізольована) система тіл</h3>
+            <p>Це система тіл, на яку <strong>не діють зовнішні сили</strong> або дія зовнішніх сил на неї <strong>скомпенсована</strong> (їх рівнодійна дорівнює нулю). Тіла взаємодіють лише між собою.</p>
+          </div>
+          <div class="theory-card">
+            <h3>⚖️ Закон збереження імпульсу</h3>
+            <p>У замкненій системі тіл <strong>векторна сума імпульсів тіл до взаємодії дорівнює векторній сумі імпульсів тіл після взаємодії</strong>.</p>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          m₁v⃗₁ + m₂v⃗₂ = m₁v⃗₁' + m₂v⃗₂'
+        </div>
+
+        <div class="theory-card">
+          <h3>📐 Проєкції на вісь OX (для розв'язування задач)</h3>
+          <ul style="margin: 6px 0 0; padding-left: 20px;">
+            <li><strong>Тіла рухаються в один бік</strong> (у напрямку осі OX): <code>m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</code></li>
+            <li><strong>Тіла рухаються назустріч</strong> (друге проти осі OX): <code>m₁v₁ − m₂v₂ = m₁v₁' + m₂v₂'</code></li>
+            <li><strong>Непружний удар</strong> (тіла зчепилися й рухаються разом): <code>m₁v₁ + m₂v₂ = (m₁ + m₂)v</code></li>
+          </ul>
+        </div>
+
+        <!-- Відеофрагмент -->
+        <div class="video-box">
+          <h3 style="color: #fff; margin-bottom: 6px;">🎬 Відеофрагмент до уроку</h3>
+          <p style="margin: 0; opacity: 0.92; font-size: 0.92rem;">
+            Перегляньте пояснення досліду із зіткненням візків та кульок за темою уроку.
+          </p>
+          <!--
+            ІНСТРУКЦІЯ ДЛЯ ВЧИТЕЛЯ:
+            Щоб вбудувати власне відео YouTube замість кнопки-посилання, розкоментуйте код нижче
+            та замініть ID_ВІДЕО на ідентифікатор вашого ролика:
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:12px;">
+              <iframe src="https://www.youtube.com/embed/ID_ВІДЕО" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+            </div>
+          -->
+          <a href="https://www.youtube.com/results?search_query=Закон+збереження+імпульсу+7+клас+фізика+Бар%27яхтар" target="_blank" rel="noopener noreferrer">
+            ▶ Відкрити відео в YouTube
+          </a>
+        </div>
+
+        <!-- Контрольне запитання під відео -->
+        <div class="q-block">
+          <strong>Контрольне запитання (1 бал):</strong>
+          <p style="margin: 6px 0;">Чому дорівнює сумарний імпульс двох нерухомих візків перед тим, як стиснута пружина між ними розпрямиться?</p>
+          <div class="options-list" id="videoQOptions">
+            <label class="opt-label"><input type="radio" name="videoQ" value="0" /> Дорівнює 0 кг·м/с</label>
+            <label class="opt-label"><input type="radio" name="videoQ" value="1" /> Дорівнює сумі їх мас</label>
+            <label class="opt-label"><input type="radio" name="videoQ" value="2" /> Дорівнює силі пружності пружини</label>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 10px;" id="checkVideoQBtn" onclick="checkVideoQuestion()">Перевірити відповідь</button>
+          <div class="feedback" id="videoQFeedback"></div>
+        </div>
+
+        <!-- Міні-симулятор Canvas 2D -->
+        <div class="sim-wrapper">
+          <h3 style="margin-bottom: 6px;">🔬 Інтерактивний симулятор зіткнення (Canvas 2D)</h3>
+          <p class="subtitle" style="margin-bottom: 10px; font-size: 0.88rem;">
+            Спробуйте обидва режими зіткнення двох візків/кульок і простежте за векторами швидкостей (стрілками).
+          </p>
+          <canvas id="simCanvas" width="900" height="220"></canvas>
+          <div class="sim-controls">
+            <div class="radio-pill-group">
+              <button class="radio-pill active" id="modeElastic" onclick="setSimMode('elastic')">Пружне зіткнення</button>
+              <button class="radio-pill" id="modeInelastic" onclick="setSimMode('inelastic')">Непружне зіткнення</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-accent" onclick="startSim()">▶ Запустити зіткнення</button>
+              <button class="btn btn-outline" onclick="resetSim()">↺ Скинути</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline" onclick="goToStage(2)">← Назад</button>
+          <button class="btn btn-accent" onclick="goToStage(4)">Далі: Інтерактивні вправи →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Етап 4. Інтерактивні вправи (~10 хв) -->
+    <section class="stage" id="stage-4">
+      <div class="card">
+        <h2>🧩 Етап 3. Інтерактивні вправи (~10 хв)</h2>
+
+        <!-- Вправа 1: Сортування -->
+        <h3>Вправа 1. Сортування «Замкнена чи незамкнена система?» (5 балів)</h3>
+        <p class="subtitle" style="font-size: 0.9rem;">
+          Перетягніть картки мишею <strong>АБО</strong> на смартфоні торкніться картки, а потім — потрібної зони.
+        </p>
+
+        <div class="pool-area" id="sortPool" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'pool')" onclick="tapZone('pool')">
+          <!-- Картки генеруються JS -->
+        </div>
+
+        <div class="sort-zones">
+          <div class="drop-zone closed" id="zoneClosed" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'closed')" onclick="tapZone('closed')">
+            <h4 style="color: var(--success); margin-bottom: 10px;">🔒 Замкнена система</h4>
+            <div class="zone-items" id="closedItems"></div>
+          </div>
+          <div class="drop-zone open" id="zoneOpen" ondragover="allowDrop(event)" ondrop="dropToZone(event, 'open')" onclick="tapZone('open')">
+            <h4 style="color: var(--warning); margin-bottom: 10px;">🔓 Незамкнена система</h4>
+            <div class="zone-items" id="openItems"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-primary" id="checkSortBtn" onclick="checkSort()">Перевірити сортування</button>
+          <button class="btn btn-outline" id="resetSortBtn" onclick="resetSort()">Скинути картки</button>
+        </div>
+        <div class="feedback" id="sortFeedback"></div>
+
+        <hr style="margin: 26px 0; border: 0; border-top: 1px solid #e2e8f0;" />
+
+        <!-- Вправа 2: Відповідність -->
+        <h3>Вправа 2. Встанови відповідність (3 бали)</h3>
+        <p class="subtitle" style="font-size: 0.9rem;">З’єднайте фізичну ситуацію з відповідним записом закону збереження імпульсу:</p>
+
+        <div id="matchContainer">
+          <div class="match-row">
+            <div><strong>1.</strong> Пружне зіткнення двох тіл в одному напрямку</div>
+            <select id="match1">
+              <option value="">— Оберіть формулу —</option>
+              <option value="elastic">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</option>
+              <option value="inelastic">m₁v₁ + m₂v₂ = (m₁ + m₂)v</option>
+              <option value="recoil">0 = m₁v₁' + m₂v₂'</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <div><strong>2.</strong> Непружне зіткнення (тіла злипаються)</div>
+            <select id="match2">
+              <option value="">— Оберіть формулу —</option>
+              <option value="elastic">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</option>
+              <option value="inelastic">m₁v₁ + m₂v₂ = (m₁ + m₂)v</option>
+              <option value="recoil">0 = m₁v₁' + m₂v₂'</option>
+            </select>
+          </div>
+          <div class="match-row">
+            <div><strong>3.</strong> Постріл із рушниці / віддача (початковий спокій)</div>
+            <select id="match3">
+              <option value="">— Оберіть формулу —</option>
+              <option value="elastic">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</option>
+              <option value="inelastic">m₁v₁ + m₂v₂ = (m₁ + m₂)v</option>
+              <option value="recoil">0 = m₁v₁' + m₂v₂'</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="checkMatchBtn" onclick="checkMatch()">Перевірити відповідність</button>
+        <div class="feedback" id="matchFeedback"></div>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline" onclick="goToStage(3)">← Назад</button>
+          <button class="btn btn-accent" onclick="goToStage(5)">Далі: Розв'язування задач →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Етап 5. Розв'язування задач (~10 хв) -->
+    <section class="stage" id="stage-5">
+      <div class="card">
+        <h2>🧮 Етап 4. Розв’язування задач (~10 хв)</h2>
+        <p class="subtitle">
+          Для кожного учня згенеровано власні числові дані! Підтримуються крапка й кома (наприклад, <code>2,5</code> або <code>2.5</code>).
+          За кожну задачу — <strong>2 бали</strong> (використання підказки зменшує максимум на <strong>0.5 бала</strong>).
+        </p>
+
+        <div id="tasksContainer"></div>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline" onclick="goToStage(4)">← Назад</button>
+          <button class="btn btn-accent" onclick="goToStage(6)">Далі: Підсумковий тест →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Етап 6. Підсумковий тест (~7 хв) -->
+    <section class="stage" id="stage-6">
+      <div class="card">
+        <h2>📝 Етап 5. Підсумковий тест (~7 хв)</h2>
+        <p class="subtitle">5 запитань (варіанти відповідей перемішуються). За кожну правильну відповідь — <strong>1 бал</strong>.</p>
+
+        <div id="quizContainer"></div>
+
+        <button class="btn btn-primary" id="checkQuizBtn" onclick="checkQuiz()">Перевірити тест</button>
+        <div class="feedback" id="quizFeedback"></div>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline" onclick="goToStage(5)">← Назад</button>
+          <button class="btn btn-success" onclick="finishLesson()">🏁 Завершити урок і показати звіт</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Етап 7. Фінальний звіт (~3 хв) -->
+    <section class="stage" id="stage-7">
+      <div class="card">
+        <div style="text-align: center;">
+          <h2>📊 Фінальний звіт учня</h2>
+          <div class="grade-circle">
+            <span class="num" id="finalGrade12">—</span>
+            <span class="lbl">із 12 балів</span>
+          </div>
+          <p id="finalComment" style="font-weight: 700; color: var(--primary); font-size: 1.05rem;"></p>
+        </div>
+
+        <table class="report-table">
+          <tr><th>Прізвище та ім'я</th><td id="repName">—</td></tr>
+          <tr><th>Клас</th><td id="repClass">—</td></tr>
+          <tr><th>Витрачений час</th><td id="repTime">—</td></tr>
+          <tr><th>Етап 1. Розминка (макс. 3)</th><td id="repWarmup">0</td></tr>
+          <tr><th>Етап 2. Питання до відео (макс. 1)</th><td id="repVideo">0</td></tr>
+          <tr><th>Етап 3. Вправи (макс. 8)</th><td id="repExercises">0</td></tr>
+          <tr><th>Етап 4. Задачі (макс. 6)</th><td id="repTasks">0</td></tr>
+          <tr><th>Етап 5. Підсумковий тест (макс. 5)</th><td id="repQuiz">0</td></tr>
+          <tr><th>Використано підказок</th><td id="repHints">0</td></tr>
+          <tr><th>Порушення антисписування (перемикань вкладок)</th><td id="repCheats">0</td></tr>
+          <tr><th>Загальний бал (сирий)</th><td id="repRawScore">—</td></tr>
+          <tr><th>Штраф антисписування</th><td id="repPenalty">0 балів</td></tr>
+          <tr><th>Підсумкова оцінка (12-бальна шкала)</th><td id="repFinal12" style="font-weight: 900; color: var(--primary); font-size: 1.15rem;">—</td></tr>
+        </table>
+
+        <div class="nav-actions no-print" style="justify-content: center;">
+          <button class="btn btn-primary" onclick="window.print()">🖨 Роздрукувати / Зберегти в PDF</button>
+          <button class="btn btn-outline" onclick="location.reload()">↺ Пройти урок заново</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Модальне вікно для підказок -->
+  <div class="modal-overlay" id="hintModal">
+    <div class="modal-box warning">
+      <h3 style="color: var(--warning);">💡 Підказка до задачі</h3>
+      <div id="hintContent" style="font-size: 0.95rem; margin: 12px 0;"></div>
+      <div style="text-align: right;">
+        <button class="btn btn-primary" onclick="closeModal('hintModal')">Зрозуміло</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно антисписування -->
+  <div class="modal-overlay" id="cheatModal">
+    <div class="modal-box danger">
+      <h3 style="color: var(--danger);">🚨 Увага! Зафіксовано вихід із вікна уроку</h3>
+      <p id="cheatModalText" style="margin: 12px 0;"></p>
+      <div style="text-align: right;">
+        <button class="btn btn-primary" onclick="closeModal('cheatModal')">Повернутися до уроку</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. ЗВУКОВИЙ МОДУЛЬ (Web Audio API)
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxSuccess() {
+      playTone(523.25, 0.12, 'triangle', 0);
+      playTone(659.25, 0.16, 'triangle', 0.1);
+    }
+
+    function sfxError() {
+      playTone(220, 0.18, 'sawtooth', 0);
+      playTone(175, 0.22, 'sawtooth', 0.12);
+    }
+
+    function sfxWarning() {
+      playTone(440, 0.12, 'square', 0);
+      playTone(440, 0.12, 'square', 0.18);
+    }
+
+    function sfxWin() {
+      playTone(523.25, 0.15, 'triangle', 0);
+      playTone(659.25, 0.15, 'triangle', 0.12);
+      playTone(783.99, 0.25, 'triangle', 0.24);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Звук' : '🔇 Тиша';
+    }
+
+    // ==========================================
+    // 2. СТАН УРОКУ ТА АНТИЧИТ
+    // ==========================================
+    const MAX_RAW_SCORE = 23; // 3 + 1 + 5 + 3 + 6 + 5
+    const state = {
+      started: false,
+      finished: false,
+      currentStage: 1,
+      totalSeconds: 45 * 60,
+      remainingSeconds: 45 * 60,
+      timerPaused: false,
+      timerId: null,
+      cheats: 0,
+      hintsUsed: 0,
+      student: { lastName: '', firstName: '', cls: '7-А' },
+      scores: {
+        warmup: 0,
+        video: 0,
+        sort: 0,
+        match: 0,
+        tasks: 0,
+        quiz: 0
+      },
+      tasksDone: [false, false, false],
+      taskHintPenalty: [0, 0, 0]
+    };
+
+    function updateHUD() {
+      const raw = getRawScore();
+      document.getElementById('scoreBadge').textContent = `⭐ Бали: ${raw.toFixed(1).replace('.0', '')} / ${MAX_RAW_SCORE}`;
+      document.getElementById('cheatBadge').textContent = `🛡 Перемикань: ${state.cheats}`;
+      const progress = Math.min(100, Math.round(((state.currentStage - 1) / 6) * 100));
+      document.getElementById('progressBar').style.width = `${Math.max(12, progress)}%`;
+    }
+
+    function getRawScore() {
+      const s = state.scores;
+      return s.warmup + s.video + s.sort + s.match + s.tasks + s.quiz;
+    }
+
+    // Заборона контекстного меню, копіювання та вирізання
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
+    });
+    document.addEventListener('cut', e => {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
+    });
+
+    // Відстеження перемикання вкладок / втрати фокусу
+    let lastCheatTime = 0;
+    function registerCheat() {
+      if (!state.started || state.finished) return;
+      const now = Date.now();
+      if (now - lastCheatTime < 1500) return; // анти-дубль blur+visibilitychange
+      lastCheatTime = now;
+
+      state.cheats++;
+      sfxWarning();
+      updateHUD();
+
+      const msgEl = document.getElementById('cheatModalText');
+      if (state.cheats >= 3) {
+        msgEl.innerHTML = `Це ваше <strong>${state.cheats}-е</strong> перемикання вкладки/вікна.<br><span style="color:#dc2626;font-weight:700;">Застосовано штраф: −1 бал від підсумкової 12-бальної оцінки!</span>`;
+      } else {
+        msgEl.innerHTML = `Зафіксовано перемикання вкладки або згортання вікна (<strong>${state.cheats} з 3</strong>).<br>Будь ласка, не покидайте сторінку уроку. Після 3-го порушення буде знято 1 бал.`;
+      }
+      document.getElementById('cheatModal').classList.add('show');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) registerCheat();
+    });
+    window.addEventListener('blur', () => {
+      registerCheat();
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // ==========================================
+    // 3. ТАЙМЕР І НАВІГАЦІЯ
+    // ==========================================
+    function startLesson() {
+      const ln = document.getElementById('studentLastName').value.trim();
+      const fn = document.getElementById('studentFirstName').value.trim();
+      const cls = document.getElementById('studentClass').value;
+
+      if (!ln || !fn) {
+        sfxError();
+        document.getElementById('studentLastName').focus();
+        return;
+      }
+
+      state.student = { lastName: ln, firstName: fn, cls };
+      state.started = true;
+      document.getElementById('topbar').style.display = 'block';
+      document.getElementById('stepNav').style.display = 'flex';
+      startTimer();
+      goToStage(2);
+      sfxSuccess();
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (state.timerPaused || state.finished) return;
+        state.remainingSeconds--;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = 0;
+          renderTimer();
+          finishLesson();
+          return;
+        }
+        renderTimer();
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const m = String(Math.floor(state.remainingSeconds / 60)).padStart(2, '0');
+      const s = String(state.remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timerBadge').textContent = `⏱ ${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      state.timerPaused = !state.timerPaused;
+      document.getElementById('pauseTimerBtn').textContent = state.timerPaused ? '▶ Старт' : '⏸ Пауза';
+    }
+
+    function goToStage(num) {
+      state.currentStage = num;
+      document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+
+      document.querySelectorAll('.step-pill').forEach(btn => {
+        const step = Number(btn.dataset.step);
+        btn.classList.toggle('active', step === num);
+        if (step < num) btn.classList.add('done');
+      });
+
+      if (num === 3) drawSim();
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Допоміжна функція перемішування
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ==========================================
+    // 4. ЕТАП 2: РОЗМИНКА
+    // ==========================================
+    const warmupData = [
+      {
+        q: '1. За якою формулою обчислюють імпульс тіла?',
+        options: ['p = m · v', 'p = m / v', 'p = F · s', 'p = v / t'],
+        correct: 'p = m · v'
+      },
+      {
+        q: '2. Яка одиниця вимірювання імпульсу тіла в СІ?',
+        options: ['кг · м/с', 'Н · м', 'кг · м/с²', 'Дж'],
+        correct: 'кг · м/с'
+      },
+      {
+        q: '3. Імпульс тіла — це фізична величина...',
+        options: ['векторна (має напрямок)', 'скалярна (не має напрямку)', 'постійна для всіх тіл', 'безрозмірна'],
+        correct: 'векторна (має напрямок)'
+      }
+    ];
+
+    function renderWarmup() {
+      const box = document.getElementById('warmupContainer');
+      box.innerHTML = warmupData.map((item, idx) => {
+        const opts = shuffle(item.options).map(opt => `
+          <label class="opt-label" data-q="${idx}" data-val="${opt}">
+            <input type="radio" name="warmup_${idx}" value="${opt}" /> ${opt}
+          </label>
+        `).join('');
+        return `<div class="q-block"><strong>${item.q}</strong><div class="options-list">${opts}</div></div>`;
+      }).join('');
+    }
+
+    function checkWarmup() {
+      let score = 0;
+      warmupData.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="warmup_${idx}"]:checked`);
+        const labels = document.querySelectorAll(`label[data-q="${idx}"]`);
+        labels.forEach(lbl => {
+          const val = lbl.dataset.val;
+          if (val === item.correct) lbl.classList.add('correct');
+          else if (selected && selected.value === val) lbl.classList.add('wrong');
+          lbl.querySelector('input').disabled = true;
+        });
+        if (selected && selected.value === item.correct) score++;
+      });
+
+      state.scores.warmup = score;
+      document.getElementById('checkWarmupBtn').disabled = true;
+      const fb = document.getElementById('warmupFeedback');
+      fb.className = `feedback show ${score === 3 ? 'ok' : 'err'}`;
+      fb.textContent = `Результат розминки: ${score} із 3 балів!`;
+      score >= 2 ? sfxSuccess() : sfxError();
+      updateHUD();
+    }
+
+    // Контрольне запитання до відео
+    function checkVideoQuestion() {
+      const sel = document.querySelector('input[name="videoQ"]:checked');
+      const fb = document.getElementById('videoQFeedback');
+      if (!sel) {
+        fb.className = 'feedback show err';
+        fb.textContent = 'Будь ласка, оберіть варіант відповіді.';
+        return;
+      }
+      document.getElementById('checkVideoQBtn').disabled = true;
+      document.querySelectorAll('input[name="videoQ"]').forEach(el => el.disabled = true);
+
+      const labels = document.querySelectorAll('#videoQOptions .opt-label');
+      labels[0].classList.add('correct');
+      if (sel.value === '0') {
+        state.scores.video = 1;
+        fb.className = 'feedback show ok';
+        fb.textContent = 'Правильно! Оскільки обидва візки нерухомі, їх сумарний імпульс дорівнює 0 (+1 бал).';
+        sfxSuccess();
+      } else {
+        labels[Number(sel.value)].classList.add('wrong');
+        fb.className = 'feedback show err';
+        fb.textContent = 'Не зовсім. Доки тіла не рухаються, їх швидкості дорівнюють 0, тому і сумарний імпульс = 0.';
+        sfxError();
+      }
+      updateHUD();
+    }
+
+    // ==========================================
+    // 5. МІНІ-СИМУЛЯТОР ЗІТКНЕНЬ (Canvas 2D)
+    // ==========================================
+    let simMode = 'elastic';
+    let simRunning = false;
+    let simCollided = false;
+    let simRAF = null;
+
+    const cart1 = { x: 140, vx: 3.2, m: 2, color: '#1e3a8a', label: 'm₁' };
+    const cart2 = { x: 520, vx: -1.6, m: 2, color: '#0284c7', label: 'm₂' };
+
+    function setSimMode(mode) {
+      simMode = mode;
+      document.getElementById('modeElastic').classList.toggle('active', mode === 'elastic');
+      document.getElementById('modeInelastic').classList.toggle('active', mode === 'inelastic');
+      resetSim();
+    }
+
+    function resetSim() {
+      simRunning = false;
+      simCollided = false;
+      if (simRAF) cancelAnimationFrame(simRAF);
+      cart1.x = 140; cart1.vx = 3.2;
+      cart2.x = 520; cart2.vx = simMode === 'elastic' ? -1.6 : 0;
+      drawSim();
+    }
+
+    function startSim() {
+      if (simRunning) return;
+      simRunning = true;
+      stepSim();
+    }
+
+    function stepSim() {
+      if (!simRunning) return;
+      cart1.x += cart1.vx;
+      cart2.x += cart2.vx;
+
+      // Перевірка зіткнення
+      if (!simCollided && cart1.x + 48 >= cart2.x) {
+        simCollided = true;
+        if (simMode === 'elastic') {
+          const temp = cart1.vx;
+          cart1.vx = cart2.vx;
+          cart2.vx = temp;
+        } else {
+          const commonV = (cart1.m * cart1.vx + cart2.m * cart2.vx) / (cart1.m + cart2.m);
+          cart1.vx = commonV;
+          cart2.vx = commonV;
+        }
+        playTone(300, 0.08, 'triangle');
+      }
+
+      // Межі полотна
+      if (cart1.x < 10 || cart2.x > 840) {
+        simRunning = false;
+      }
+
+      drawSim();
+      if (simRunning) simRAF = requestAnimationFrame(stepSim);
+    }
+
+    function drawArrow(ctx, x, y, vx, color) {
+      if (Math.abs(vx) < 0.05) return;
+      const len = vx * 20;
+      const ex = x + len;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(ex, y);
+      ctx.stroke();
+
+      const dir = vx > 0 ? 1 : -1;
+      ctx.beginPath();
+      ctx.moveTo(ex, y);
+      ctx.lineTo(ex - dir * 8, y - 5);
+      ctx.lineTo(ex - dir * 8, y + 5);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSim() {
+      const canvas = document.getElementById('simCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Рейка
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 165);
+      ctx.lineTo(canvas.width, 165);
+      ctx.stroke();
+
+      // Візок 1
+      ctx.fillStyle = cart1.color;
+      ctx.fillRect(cart1.x, 115, 48, 38);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(cart1.x + 12, 157, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cart1.x + 36, 157, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(cart1.label, cart1.x + 15, 139);
+      drawArrow(ctx, cart1.x + 24, 98, cart1.vx, '#059669');
+
+      // Візок 2
+      ctx.fillStyle = cart2.color;
+      ctx.fillRect(cart2.x, 115, 48, 38);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(cart2.x + 12, 157, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cart2.x + 36, 157, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(cart2.label, cart2.x + 15, 139);
+      drawArrow(ctx, cart2.x + 24, 98, cart2.vx, '#dc2626');
+
+      // Статус
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 14px sans-serif';
+      const status = simCollided
+        ? (simMode === 'elastic' ? 'Після пружного зіткнення: візки обмінялися швидкостями' : 'Після непружного удару: візки рухаються разом')
+        : 'До зіткнення: натисніть «Запустити зіткнення»';
+      ctx.fillText(status, 20, 30);
+    }
+
+    // ==========================================
+    // 6. ЕТАП 4: ІНТЕРАКТИВНІ ВПРАВИ
+    // ==========================================
+    const sortItemsData = [
+      { id: 's1', text: 'Постріл із гармати в момент пострілу', correct: 'closed' },
+      { id: 's2', text: 'Ковзання санок з гірки (дія тяжіння і тертя)', correct: 'open' },
+      { id: 's3', text: 'Відштовхування двох ковзанярів на льоду', correct: 'closed' },
+      { id: 's4', text: 'Падіння яблука з дерева', correct: 'open' },
+      { id: 's5', text: 'Зіткнення більярдних куль на рівному столі', correct: 'closed' }
+    ];
+
+    let selectedDragId = null;
+
+    function renderSort() {
+      const pool = document.getElementById('sortPool');
+      pool.innerHTML = '';
+      document.getElementById('closedItems').innerHTML = '';
+      document.getElementById('openItems').innerHTML = '';
+
+      shuffle(sortItemsData).forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.id = item.id;
+        el.textContent = item.text;
+        el.draggable = true;
+        el.dataset.correct = item.correct;
+        el.ondragstart = e => e.dataTransfer.setData('text/plain', item.id);
+        el.onclick = e => {
+          e.stopPropagation();
+          if (document.getElementById('checkSortBtn').disabled) return;
+          document.querySelectorAll('.drag-item').forEach(d => d.classList.remove('selected'));
+          selectedDragId = item.id;
+          el.classList.add('selected');
+        };
+        pool.appendChild(el);
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+    }
+
+    function dropToZone(e, zone) {
+      e.preventDefault();
+      if (document.getElementById('checkSortBtn').disabled) return;
+      const id = e.dataTransfer.getData('text/plain');
+      moveItemToZone(id, zone);
+    }
+
+    function tapZone(zone) {
+      if (document.getElementById('checkSortBtn').disabled) return;
+      if (!selectedDragId) return;
+      moveItemToZone(selectedDragId, zone);
+      selectedDragId = null;
+    }
+
+    function moveItemToZone(id, zone) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('selected');
+      if (zone === 'pool') document.getElementById('sortPool').appendChild(el);
+      if (zone === 'closed') document.getElementById('closedItems').appendChild(el);
+      if (zone === 'open') document.getElementById('openItems').appendChild(el);
+    }
+
+    function resetSort() {
+      if (document.getElementById('checkSortBtn').disabled) return;
+      renderSort();
+    }
+
+    function checkSort() {
+      let score = 0;
+      const closedIds = Array.from(document.getElementById('closedItems').children).map(el => el.id);
+      const openIds = Array.from(document.getElementById('openItems').children).map(el => el.id);
+
+      sortItemsData.forEach(item => {
+        const el = document.getElementById(item.id);
+        const placed = closedIds.includes(item.id) ? 'closed' : (openIds.includes(item.id) ? 'open' : 'pool');
+        if (placed === item.correct) {
+          el.classList.add('correct');
+          score++;
+        } else {
+          el.classList.add('wrong');
+        }
+      });
+
+      state.scores.sort = score;
+      document.getElementById('checkSortBtn').disabled = true;
+      document.getElementById('resetSortBtn').disabled = true;
+      const fb = document.getElementById('sortFeedback');
+      fb.className = `feedback show ${score >= 4 ? 'ok' : 'err'}`;
+      fb.textContent = `Сортування перевірено: ${score} із 5 балів!`;
+      score >= 4 ? sfxSuccess() : sfxError();
+      updateHUD();
+    }
+
+    // Вправа 2: Відповідність
+    function checkMatch() {
+      const answers = { match1: 'elastic', match2: 'inelastic', match3: 'recoil' };
+      let score = 0;
+      Object.keys(answers).forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel.value === answers[id]) {
+          sel.style.borderColor = '#059669';
+          sel.style.background = '#d1fae5';
+          score++;
+        } else {
+          sel.style.borderColor = '#dc2626';
+          sel.style.background = '#fee2e2';
+        }
+        sel.disabled = true;
+      });
+      state.scores.match = score;
+      document.getElementById('checkMatchBtn').disabled = true;
+      const fb = document.getElementById('matchFeedback');
+      fb.className = `feedback show ${score === 3 ? 'ok' : 'err'}`;
+      fb.textContent = `Відповідність перевірено: ${score} із 3 балів!`;
+      score >= 2 ? sfxSuccess() : sfxError();
+      updateHUD();
+    }
+
+    // ==========================================
+    // 7. ЕТАП 5: ЗАДАЧІ З ВИПАДКОВИМИ ДАНИМИ
+    // ==========================================
+    let tasks = [];
+
+    function generateTasks() {
+      // Задача 1: відштовхування двох візків
+      const m1 = [2, 3, 4][Math.floor(Math.random() * 3)];
+      const k1 = [2, 3][Math.floor(Math.random() * 2)];
+      const m2 = m1 * k1;
+      const v2 = [1, 2][Math.floor(Math.random() * 2)];
+      const v1 = (m2 * v2) / m1;
+
+      // Задача 2: непружне зіткнення
+      const mv1 = [2, 4, 6][Math.floor(Math.random() * 3)];
+      const mv2 = mv1;
+      const vv1 = [2, 4, 6][Math.floor(Math.random() * 3)];
+      const vCommon = vv1 / 2;
+
+      // Задача 3: постріл з рушниці / гармати (переведення г -> кг)
+      const bulletGrams = [10, 20][Math.floor(Math.random() * 2)];
+      const bulletKg = bulletGrams / 1000;
+      const bulletV = [400, 500, 600][Math.floor(Math.random() * 3)];
+      const rifleM = [4, 5][Math.floor(Math.random() * 2)];
+      const recoilV = Number(((bulletKg * bulletV) / rifleM).toFixed(2));
+
+      tasks = [
+        {
+          id: 0,
+          level: 'Середній рівень',
+          text: `Два нерухомих візки масами <strong>${m1} кг</strong> і <strong>${m2} кг</strong> відштовхуються один від одного. Другий візок набуває швидкості <strong>${v2} м/с</strong>. Якої швидкості набув перший візок? (у м/с)`,
+          answer: v1,
+          hint: `<strong>Дано:</strong> m₁ = ${m1} кг, m₂ = ${m2} кг, v₂ = ${v2} м/с.<br><strong>Формула:</strong> m₁v₁ = m₂v₂ ⇒ v₁ = (m₂ · v₂) / m₁.<br><strong>Підстановка:</strong> v₁ = (${m2} · ${v2}) / ${m1} = ... м/с.`
+        },
+        {
+          id: 1,
+          level: 'Середній / достатній рівень',
+          text: `Візок масою <strong>${mv1} кг</strong>, що рухається зі швидкістю <strong>${vv1} м/с</strong>, зіштовхується з нерухомим візком такої самої маси (<strong>${mv2} кг</strong>) і зчіплюється з ним. Знайдіть спільну швидкість візків після зіткнення (у м/с).`,
+          answer: vCommon,
+          hint: `<strong>Дано:</strong> m₁ = ${mv1} кг, v₁ = ${vv1} м/с, m₂ = ${mv2} кг, v₂ = 0.<br><strong>Формула:</strong> m₁v₁ = (m₁ + m₂)v ⇒ v = (m₁ · v₁) / (m₁ + m₂).<br><strong>Підстановка:</strong> v = (${mv1} · ${vv1}) / (${mv1} + ${mv2}) = ... м/с.`
+        },
+        {
+          id: 2,
+          level: 'Достатній рівень',
+          text: `Із рушниці масою <strong>${rifleM} кг</strong> вилітає куля масою <strong>${bulletGrams} г</strong> зі швидкістю <strong>${bulletV} м/с</strong>. Якою є швидкість віддачі рушниці? (у м/с, не забудьте перевести грами в кілограми!)`,
+          answer: recoilV,
+          hint: `<strong>Дано:</strong> m₁ = ${rifleM} кг, m₂ = ${bulletGrams} г = <strong>${bulletKg} кг</strong>, v₂ = ${bulletV} м/с.<br><strong>Формула:</strong> m₁v₁ = m₂v₂ ⇒ v₁ = (m₂ · v₂) / m₁.<br><strong>Підстановка:</strong> v₁ = (${bulletKg} · ${bulletV}) / ${rifleM} = ... м/с.`
+        }
+      ];
+
+      const container = document.getElementById('tasksContainer');
+      container.innerHTML = tasks.map((t, i) => `
+        <div class="task-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>Задача ${i + 1} (${t.level})</strong>
+            <button class="btn btn-hint" onclick="showTaskHint(${i})">💡 Підказка (−0.5 б.)</button>
+          </div>
+          <p style="margin: 10px 0 0;">${t.text}</p>
+          <div class="task-input-row">
+            <input type="text" id="taskInput_${i}" placeholder="Відповідь (число)" />
+            <span style="font-weight:700;color:var(--muted);">м/с</span>
+            <button class="btn btn-primary" id="taskBtn_${i}" onclick="checkTask(${i})">Перевірити</button>
+          </div>
+          <div class="feedback" id="taskFb_${i}"></div>
+        </div>
+      `).join('');
+    }
+
+    function showTaskHint(idx) {
+      if (state.taskHintPenalty[idx] === 0 && !state.tasksDone[idx]) {
+        state.taskHintPenalty[idx] = 0.5;
+        state.hintsUsed++;
+      }
+      document.getElementById('hintContent').innerHTML = tasks[idx].hint;
+      document.getElementById('hintModal').classList.add('show');
+    }
+
+    function checkTask(idx) {
+      const inp = document.getElementById(`taskInput_${idx}`);
+      const btn = document.getElementById(`taskBtn_${idx}`);
+      const fb = document.getElementById(`taskFb_${idx}`);
+      const rawVal = inp.value.trim().replace(',', '.');
+      const num = parseFloat(rawVal);
+
+      if (isNaN(num)) {
+        fb.className = 'feedback show err';
+        fb.textContent = 'Введіть числову відповідь.';
+        return;
+      }
+
+      state.tasksDone[idx] = true;
+      inp.disabled = true;
+      btn.disabled = true;
+
+      if (Math.abs(num - tasks[idx].answer) < 0.05) {
+        const gained = Math.max(0.5, 2 - state.taskHintPenalty[idx]);
+        state.scores.tasks += gained;
+        fb.className = 'feedback show ok';
+        fb.textContent = `Правильно! Відповідь: ${tasks[idx].answer} м/с (+${gained} б.)`;
+        sfxSuccess();
+      } else {
+        fb.className = 'feedback show err';
+        fb.textContent = `Неправильно. Правильна відповідь: ${tasks[idx].answer} м/с.`;
+        sfxError();
+      }
+      updateHUD();
+    }
+
+    // ==========================================
+    // 8. ЕТАП 6: ПІДСУМКОВИЙ ТЕСТ
+    // ==========================================
+    const quizData = [
+      {
+        q: '1. У якій системі виконується закон збереження імпульсу?',
+        options: ['У замкненій системі тіл', 'У будь-якій системі, де є тертя', 'Лише для тіл у стані спокою', 'Лише для одного ізольованого тіла'],
+        correct: 'У замкненій системі тіл',
+        explain: 'Закон збереження імпульсу діє, коли зовнішні сили відсутні або скомпенсовані.'
+      },
+      {
+        q: '2. Як змінюється сумарний імпульс двох куль під час їх зіткнення на гладкому столі?',
+        options: ['Не змінюється', 'Завжди збільшується', 'Завжди зменшується до нуля', 'Залежить від кольору куль'],
+        correct: 'Не змінюється',
+        explain: 'Векторна сума імпульсів у замкненій системі залишається сталою.'
+      },
+      {
+        q: '3. Що відбувається під час абсолютно непружного удару двох тіл?',
+        options: ['Тіла рухаються разом як одне ціле', 'Тіла зупиняються назавжди', 'Тіла обмінюються кольором', 'Імпульс системи зникає'],
+        correct: 'Тіла рухаються разом як одне ціле',
+        explain: 'При непружному ударі тіла зчіплюються й мають спільну швидкість v.'
+      },
+      {
+        q: '4. Чому виникає віддача під час пострілу з рушниці?',
+        options: ['Через закон збереження імпульсу', 'Через силу тяжіння Землі', 'Через атмосферний тиск', 'Через електризацію кулі'],
+        correct: 'Через закон збереження імпульсу',
+        explain: 'До пострілу імпульс дорівнював нулю, тому рушниця рухається протилежно до кулі.'
+      },
+      {
+        q: '5. Тіло масою 3 кг рухається зі швидкістю 4 м/с. Який його імпульс?',
+        options: ['12 кг·м/с', '7 кг·м/с', '1,33 кг·м/с', '24 кг·м/с'],
+        correct: '12 кг·м/с',
+        explain: 'p = m · v = 3 кг · 4 м/с = 12 кг·м/с.'
+      }
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = quizData.map((item, idx) => {
+        const opts = shuffle(item.options).map(opt => `
+          <label class="opt-label" data-qq="${idx}" data-val="${opt}">
+            <input type="radio" name="quiz_${idx}" value="${opt}" /> ${opt}
+          </label>
+        `).join('');
+        return `
+          <div class="q-block">
+            <strong>${item.q}</strong>
+            <div class="options-list">${opts}</div>
+            <div class="feedback" id="quizExp_${idx}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkQuiz() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="quiz_${idx}"]:checked`);
+        const labels = document.querySelectorAll(`label[data-qq="${idx}"]`);
+        labels.forEach(lbl => {
+          const val = lbl.dataset.val;
+          if (val === item.correct) lbl.classList.add('correct');
+          else if (sel && sel.value === val) lbl.classList.add('wrong');
+          lbl.querySelector('input').disabled = true;
+        });
+        const exp = document.getElementById(`quizExp_${idx}`);
+        if (sel && sel.value === item.correct) {
+          score++;
+          exp.className = 'feedback show ok';
+          exp.textContent = `✓ Правильно! ${item.explain}`;
+        } else {
+          exp.className = 'feedback show err';
+          exp.textContent = `✗ Помилка. ${item.explain}`;
+        }
+      });
+
+      state.scores.quiz = score;
+      document.getElementById('checkQuizBtn').disabled = true;
+      const fb = document.getElementById('quizFeedback');
+      fb.className = `feedback show ${score >= 4 ? 'ok' : 'err'}`;
+      fb.textContent = `Результат тесту: ${score} із 5 балів!`;
+      score >= 3 ? sfxSuccess() : sfxError();
+      updateHUD();
+    }
+
+    // ==========================================
+    // 9. ЕТАП 7: ФІНАЛЬНИЙ ЗВІТ
+    // ==========================================
+    function finishLesson() {
+      state.finished = true;
+      if (state.timerId) clearInterval(state.timerId);
+
+      const spent = state.totalSeconds - state.remainingSeconds;
+      const sm = String(Math.floor(spent / 60)).padStart(2, '0');
+      const ss = String(spent % 60).padStart(2, '0');
+
+      const raw = getRawScore();
+      const base12 = Math.round((raw / MAX_RAW_SCORE) * 12);
+      const penalty = state.cheats >= 3 ? 1 : 0;
+      const final12 = Math.max(1, Math.min(12, base12 - penalty));
+
+      document.getElementById('finalGrade12').textContent = final12;
+      document.getElementById('repName').textContent = `${state.student.lastName} ${state.student.firstName}`;
+      document.getElementById('repClass').textContent = state.student.cls;
+      document.getElementById('repTime').textContent = `${sm} хв ${ss} с`;
+      document.getElementById('repWarmup').textContent = `${state.scores.warmup} / 3`;
+      document.getElementById('repVideo').textContent = `${state.scores.video} / 1`;
+      document.getElementById('repExercises').textContent = `${state.scores.sort + state.scores.match} / 8 (Сортування: ${state.scores.sort}, Відповідність: ${state.scores.match})`;
+      document.getElementById('repTasks').textContent = `${state.scores.tasks} / 6`;
+      document.getElementById('repQuiz').textContent = `${state.scores.quiz} / 5`;
+      document.getElementById('repHints').textContent = state.hintsUsed;
+      document.getElementById('repCheats').textContent = state.cheats;
+      document.getElementById('repRawScore').textContent = `${raw} / ${MAX_RAW_SCORE}`;
+      document.getElementById('repPenalty').textContent = penalty ? '−1 бал (за ≥3 перемикань вкладок)' : '0 балів';
+      document.getElementById('repFinal12').textContent = `${final12} із 12`;
+
+      let comment = 'Молодець! Гарний результат!';
+      if (final12 >= 10) comment = '🏆 Високий рівень! Відмінне засвоєння теми!';
+      else if (final12 >= 7) comment = '👍 Достатній рівень! Ви добре впоралися із завданнями.';
+      else if (final12 >= 4) comment = '📘 Середній рівень. Рекомендуємо повторити формули.';
+      else comment = '💪 Спробуйте ще раз після повторення теорії.';
+      document.getElementById('finalComment').textContent = comment;
+
+      goToStage(7);
+      sfxWin();
+    }
+
+    // Ініціалізація при завантаженні
+    renderWarmup();
+    renderSort();
+    generateTasks();
+    renderQuiz();
+    drawSim();
+  </script>
+</body>
+</html>
